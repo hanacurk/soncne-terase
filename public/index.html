@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sunny Terraces</title>
+  <meta name="description" content="Which café terraces in Ljubljana are in the sun right now?">
+  <meta name="theme-color" content="#FBF8F2">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+  <div class="app">
+    <header class="controls">
+      <div class="title-row">
+        <h1><span aria-hidden="true">☀️</span> Sunny terraces <span class="city">Ljubljana</span></h1>
+        <div id="weather" class="weather" hidden></div>
+      </div>
+
+      <div class="time-row">
+        <div class="clock">
+          <div id="time-label" class="time-label">--:--</div>
+          <div id="sun-label" class="sun-label">Loading…</div>
+        </div>
+        <div class="day-picker" role="group" aria-label="Day">
+          <button id="btn-now" class="pill pill-now">Now</button>
+          <button id="btn-today" class="pill" aria-pressed="true">Today</button>
+          <button id="btn-tomorrow" class="pill" aria-pressed="false">Tomorrow</button>
+          <label class="pill date-pill" title="Pick a date">
+            <span aria-hidden="true">📅</span>
+            <input id="date-input" type="date" aria-label="Pick a date">
+          </label>
+        </div>
+      </div>
+
+      <div class="slider-wrap">
+        <span id="sunrise-label" class="edge-label"></span>
+        <input id="time-slider" type="range" min="0" max="287" step="1" value="144" aria-label="Time of day">
+        <span id="sunset-label" class="edge-label"></span>
+      </div>
+
+      <div class="filters">
+        <button class="chip" data-kind="cafe" aria-pressed="true">☕ Cafés</button>
+        <button class="chip" data-kind="bar" aria-pressed="true">🍸 Bars</button>
+        <button class="chip" data-kind="restaurant" aria-pressed="false">🍽️ Restaurants</button>
+        <span class="divider" aria-hidden="true"></span>
+        <button id="chip-sunny" class="chip chip-sun" aria-pressed="false">☀️ Sunny only</button>
+        <button id="chip-open" class="chip" aria-pressed="false">Open now</button>
+        <button id="chip-trees" class="chip" aria-pressed="true" title="Trees in leaf cast shade (on automatically mid-April to early November)">🌳 Tree shade</button>
+        <button id="chip-shadows" class="chip" aria-pressed="true">Shadows on map</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="map-pane">
+        <div id="map"></div>
+        <div id="map-busy" class="map-busy" hidden>computing shadows…</div>
+      </section>
+
+      <section class="list-pane">
+        <div class="list-head">
+          <div id="summary" class="summary">Loading buildings…</div>
+          <div class="list-tools">
+            <input id="search" type="search" placeholder="Search" aria-label="Search by name">
+            <select id="sort" aria-label="Sort">
+              <option value="sun">Most sun left</option>
+              <option value="near">Nearest to me</option>
+              <option value="name">Name</option>
+            </select>
+          </div>
+        </div>
+        <div id="notice" class="notice" hidden></div>
+        <ol id="list" class="list"></ol>
+        <footer class="about">
+          Sun and shade are calculated for every terrace from the ARSO LiDAR survey (terrain, roof heights, trees)
+          and OpenStreetMap buildings, so the castle hill, church towers and riverside trees all cast shadows.
+          Umbrellas and awnings aren't modelled, and the terrace spot is estimated as the nearest street outside the venue.
+          LiDAR © ARSO (2014). Weather: Open-Meteo. Map © OpenStreetMap contributors.
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="sun.js?v=7"></script>
+  <script src="hours.js?v=7"></script>
+  <script src="app.js?v=7"></script>
+</body>
+</html>
